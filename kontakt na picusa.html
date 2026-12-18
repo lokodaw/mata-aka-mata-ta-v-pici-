@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt | renkosvenco.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #f8fafc;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #0b1120;
+            border-bottom: 1px solid #263247;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        main {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        h1 span {
+            color: #38bdf8;
+        }
+
+        .intro {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .contact-card {
+            background: #111c30;
+            border: 1px solid #263247;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 16px;
+        }
+
+        .contact-card h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+            color: #38bdf8;
+        }
+
+        .contact-card p {
+            color: #cbd5e1;
+        }
+
+        /* FORMULAR */
+
+        .formular {
+            background: #111c30;
+            border: 1px solid #263247;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .formular h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+            font-size: 25px;
+        }
+
+        .formular label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: #f8fafc;
+        }
+
+        .formular input,
+        .formular textarea,
+        .formular select {
+            width: 100%;
+            padding: 12px;
+            background: #0b1120;
+            color: white;
+            border: 1px solid #263247;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        .formular input:focus,
+        .formular textarea:focus,
+        .formular select:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
+
+        .formular textarea {
+            resize: vertical;
+        }
+
+        .formular button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            background: #38bdf8;
+            color: #0b1120;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .formular button:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #38bdf8;
+            color: #0b1120;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            border-top: 1px solid #263247;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 15px;
+            }
+
+            main {
+                margin: 25px auto;
+            }
+
+            h1 {
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">renkosvenco.</div>
+
+        <div>
+            <a href="index ty kokot.html">Domov</a>
+            <a href="galeria mojich baklazanov.html">Galéria</a>
+            <a href="kontakt na picusa.html">Kontakt</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <h1>Moje <span>kontakty</span> ✉</h1>
+
+        <p class="intro">
+            Tu nájdeš moje kontaktné informácie.
+            Môžeš ma kontaktovať aj pomocou formulára.
+        </p>
+
+        <div class="contact-card">
+            <h2>📧 E-mail</h2>
+            <p>mojsvarnikokot@gmail.com</p>
+        </div>
+
+        <div class="contact-card">
+            <h2>📱 Telefón</h2>
+            <p>05614894789</p>
+        </div>
+
+        <div class="contact-card">
+            <h2>📸 Instagram</h2>
+            <p>svarnikokot</p>
+        </div>
+
+        <!-- KONTAKTNY FORMULAR -->
+
+        <div class="formular">
+
+            <h2>Napíš mi správu 💬</h2>
+
+            <form onsubmit="odoslatFormular(event)">
+
+                <label for="meno">Meno a priezvisko:</label>
+                <input
+                    type="text"
+                    id="meno"
+                    placeholder="Zadaj svoje meno"
+                    required
+                >
+
+                <label for="email">E-mail:</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Zadaj svoj e-mail"
+                    required
+                >
+
+                <label for="predmet">Predmet správy:</label>
+                <select id="predmet" required>
+                    <option value="">Vyber predmet</option>
+                    <option>Otázka</option>
+                    <option>Spolupráca</option>
+                    <option>Pochvala</option>
+                    <option>Iné</option>
+                </select>
+
+                <label for="sprava">Tvoja správa:</label>
+                <textarea
+                    id="sprava"
+                    rows="5"
+                    placeholder="Napíš svoju správu..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Odoslať správu →
+                </button>
+
+            </form>
+
+        </div>
+
+        <a class="back" href="index ty kokot.html">
+            ← Späť na hlavnú stránku
+        </a>
+
+    </main>
+
+    <footer>
+        © 2026 renkosvenco.
+    </footer>
+
+    <script>
+        function odoslatFormular(event) {
+            event.preventDefault();
+
+            const meno = document.getElementById("meno").value;
+            const email = document.getElementById("email").value;
+            const predmet = document.getElementById("predmet").value;
+            const sprava = document.getElementById("sprava").value;
+
+            const text =
+                "Meno: " + meno + "\n" +
+                "E-mail: " + email + "\n" +
+                "Predmet: " + predmet + "\n" +
+                "Správa: " + sprava;
+
+            const potvrdenie = confirm(
+                "Chceš odoslať správu?\n\n" + text
+            );
+
+            if (potvrdenie) {
+                window.location.href =
+                    "mailto:mojsvarnikokot@gmail.com" +
+                    "?subject=" + encodeURIComponent(predmet) +
+                    "&body=" + encodeURIComponent(text);
+            }
+        }
+    </script>
+
+</body>
+</html>
